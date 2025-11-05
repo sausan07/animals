@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fun Fact Hewan</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --main-color: #FFB703;
+      --accent-color: #FB8500;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #FFF6E5;
+      margin: 0;
+      color: #333;
+      text-align: center;
+    }
+
+    header {
+      background-color: var(--main-color);
+      padding: 50px 20px 40px;
+      border-bottom-left-radius: 50px;
+      border-bottom-right-radius: 50px;
+      color: white;
+    }
+
+    header h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.8rem;
+      margin: 0;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      margin-top: 8px;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      animation: fadeIn 1s ease both;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .card-content h3 {
+      color: var(--accent-color);
+      font-family: 'Fredoka One', cursive;
+      margin-bottom: 10px;
+    }
+
+    .card-content p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .funfact-box {
+      background-color: var(--accent-color);
+      color: white;
+      margin: 60px auto;
+      padding: 40px 20px;
+      border-radius: 25px;
+      max-width: 600px;
+    }
+
+    .funfact-box h2 {
+      font-family: 'Fredoka One', cursive;
+      margin-bottom: 15px;
+      font-size: 1.8rem;
+    }
+
+    .funfact-box p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background-color: #FFD166;
+      color: #333;
+      font-weight: bold;
+      border: none;
+      border-radius: 20px;
+      padding: 12px 25px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #FFE29A;
+    }
+
+    footer {
+      background-color: var(--main-color);
+      color: white;
+      padding: 20px;
+      border-top-left-radius: 40px;
+      border-top-right-radius: 40px;
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Fun Fact Hewan 🐾</h1>
+    <p>Tahu nggak sih, hewan-hewan ini punya fakta unik!</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <img src="https://i.pinimg.com/1200x/c5/60/5b/c5605b9ab8cc6e81ab7d795e2a5c9ed6.jpg" alt="Jerapah">
+      <div class="card-content">
+        <h3>Jerapah</h3>
+        <p>Jerapah punya lidah sepanjang lebih dari 45 cm, dan warnanya ungu kehitaman untuk melindungi dari sinar matahari!</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://i.pinimg.com/736x/b1/52/20/b152203b1119a3ce6685c7a527e3033c.jpg" alt="Gajah">
+      <div class="card-content">
+        <h3>Gajah</h3>
+        <p>Gajah bisa mengenali dirinya sendiri di cermin — itu artinya mereka punya kesadaran diri!</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://i.pinimg.com/1200x/ac/12/9d/ac129d12e6bd9f4830ab5cf8deb17803.jpg" alt="Kucing">
+      <div class="card-content">
+        <h3>Kucing</h3>
+        <p>Kucing bisa mengeluarkan lebih dari 100 jenis suara berbeda. Hebat banget, ya!</p>
+      </div>
+    </div>
+  </main>
+
+  <section class="funfact-box">
+    <h2>Random</h2>
+    <p id="fact">K-PO? Klik Aja!!!</p>
+    <button onclick="showFact()">KliK!</button>
+  </section>
+
+  <footer>
+    © 2025 Fun Fact Hewan | Dibuat dengan 🐾 oleh Sausan
+  </footer>
+
+  <script>
+    const facts = [
+      "Lumba-lumba tidur dengan satu mata terbuka agar tetap waspada dari bahaya!",
+      "Burung hantu bisa memutar kepalanya hingga 270 derajat!",
+      "Anjing bisa mencium bau hingga 100.000 kali lebih tajam dari manusia!",
+      "Kupu-kupu mencicipi dengan kakinya!",
+      "Beruang kutub sebenarnya kulitnya berwarna hitam, bulunya saja yang putih!",
+      "Katak bisa membeku di musim dingin dan hidup lagi saat mencair!",
+      "Kuda nil menghasilkan keringat berwarna merah muda sebagai pelindung alami dari sinar matahari!"
+    ];
+
+    function showFact() {
+      const randomFact = facts[Math.floor(Math.random() * facts.length)];
+      document.getElementById("fact").textContent = randomFact;
+    }
+  </script>
+</body>
+</html>
